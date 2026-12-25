@@ -2,8 +2,8 @@
 
 :root {
   --bg-canvas: #ffffff;
-  --bg-surface: #f5f8fa;
-  --bg-surface-alt: #eaf1f5;
+  --bg-surface: #f4f7f9;
+  --bg-surface-alt: #e9eff3;
   --bg-dark: #091e28;
   --bg-dark-elevated: #102d3b;
   --brand-primary: #0e6b8a;
@@ -12,10 +12,10 @@
   --brand-steel: #1b4353;
   --brand-tint: #e3f2f7;
   --text-primary: #091e28;
-  --text-secondary: #2f424c;
-  --text-muted: #5c717c;
-  --border-subtle: #d9e4ea;
-  --border-strong: #b5c7d1;
+  --text-secondary: #344750;
+  --text-muted: #5d7079;
+  --border-subtle: #dce5ea;
+  --border-strong: #b8c9d2;
   --status-success: #15803d;
   --status-error: #b91c1c;
 }
@@ -38,8 +38,9 @@
   --color-hairline-strong: var(--border-strong);
   --color-success: var(--status-success);
   --color-error: var(--status-error);
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -56,13 +57,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .container-arch {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1320px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
@@ -71,14 +76,14 @@ body {
 
 @media (min-width: 768px) {
   .container-arch {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
 @media (min-width: 1280px) {
   .container-arch {
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
   }
 }

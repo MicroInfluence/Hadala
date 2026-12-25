@@ -117,8 +117,8 @@ export function AdminInquiriesTab({
                   <span className="font-mono text-xs font-bold text-cerulean">
                     {row.referenceCode}
                   </span>
-                  <span className="ml-3 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-muted">
-                    {row.requestMode} • {getServiceTitle(row.serviceSlug)}
+                  <span className="ml-3 text-[11px] uppercase tracking-[0.1em] text-slate-muted">
+                    {row.requestMode} | {getServiceTitle(row.serviceSlug)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

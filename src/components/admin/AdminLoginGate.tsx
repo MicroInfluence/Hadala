@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Lock } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 
 export function AdminLoginGate() {
@@ -40,8 +40,7 @@ export function AdminLoginGate() {
       <div className="w-full max-w-md border border-white/15 bg-canvas p-8 shadow-2xl sm:p-10">
         <div className="flex items-center justify-between border-b border-hairline pb-6">
           <Logo variant="light" compact href="" />
-          <span className="inline-flex items-center gap-1.5 bg-mist px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-cerulean">
-            <Lock className="h-3 w-3" />
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-muted">
             Admin
           </span>
         </div>

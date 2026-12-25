@@ -10,7 +10,6 @@ interface LegalDocumentLayoutProps {
   eyebrow: string;
   title: string;
   lead: string;
-  lastUpdated: string;
   sections: LegalSection[];
 }
 
@@ -18,20 +17,14 @@ export function LegalDocumentLayout({
   eyebrow,
   title,
   lead,
-  lastUpdated,
   sections,
 }: LegalDocumentLayoutProps) {
   return (
     <>
-      <PageHero
-        eyebrow={eyebrow}
-        title={title}
-        lead={lead}
-        meta={`Last updated: ${lastUpdated}`}
-      />
+      <PageHero eyebrow={eyebrow} title={title} lead={lead} />
       <section className="bg-canvas py-16 lg:py-20">
         <div className="container-arch max-w-4xl">
-          <div className="divide-y divide-hairline border border-hairline bg-canvas">
+          <div className="divide-y divide-hairline rounded-2xl border border-hairline bg-canvas">
             {sections.map((section) => (
               <article key={section.heading} className="p-6 sm:p-8 lg:p-10">
                 <h2 className="text-xl font-semibold text-ink">

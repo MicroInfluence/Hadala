@@ -5,8 +5,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Legal Notice",
-  description:
-    "Corporate identity and statutory disclosure notice for Hadala Nig Ltd (formerly E.T.A Global Projects Ltd).",
+  description: "Corporate disclosure notice for Hadala Nig Ltd.",
 };
 
 export default async function LegalNoticePage() {
@@ -14,33 +13,30 @@ export default async function LegalNoticePage() {
 
   return (
     <LegalDocumentLayout
-      eyebrow="Corporate Disclosure"
+      eyebrow="Legal"
       title="Legal Notice"
-      lead="Statutory corporate identification and editorial notice in alignment with Nigerian corporate governance practices (CAMA 2020)."
-      lastUpdated="December 2026"
+      lead="Corporate identification for Hadala Nig Ltd."
       sections={[
         {
-          heading: "1. Corporate Entity",
+          heading: "1. Entity Details",
           paragraphs: [
-            `${company.legalName} (formerly operating as ${company.formerName}) is a Nigerian multi-sector corporate enterprise.`,
-            `Registered Office: ${company.address}, ${company.cityState}.`,
-            ...(company.rcNumber
-              ? [`Corporate Affairs Commission (CAC) RC Number: ${company.rcNumber}.`]
-              : []),
+            `${company.legalName} (formerly ${company.formerName}).`,
+            `Office: ${company.address}, ${company.cityState}.`,
+            ...(company.rcNumber ? [`CAC RC Number: ${company.rcNumber}.`] : []),
           ],
         },
         {
-          heading: "2. Contact Desk",
+          heading: "2. Contact",
           paragraphs: [
-            `Official Email: ${company.email}`,
-            `Telephone: ${company.phonePrimary}${company.phoneSecondary ? ` / ${company.phoneSecondary}` : ""}`,
-            `Business Hours: ${company.officeHours}`,
+            `Email: ${company.email}`,
+            `Phone: ${company.phonePrimary}${company.phoneSecondary ? `, ${company.phoneSecondary}` : ""}`,
+            `Hours: ${company.officeHours}`,
           ],
         },
         {
-          heading: "3. Jurisdiction",
+          heading: "3. Governing Law",
           paragraphs: [
-            "This website and all related corporate notices are governed by the laws of the Federal Republic of Nigeria.",
+            "This website is governed by the laws of the Federal Republic of Nigeria.",
           ],
         },
       ]}

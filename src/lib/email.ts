@@ -68,25 +68,25 @@ export async function sendRfqNotificationEmail(
   const division = getServiceTitle(payload.serviceSlug);
 
   const html = `
-    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#091e28;border:1px solid #d9e4ea;">
+    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#091e28;border:1px solid #dce5ea;">
       <div style="background:#091e28;padding:20px 24px;color:#ffffff;">
-        <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2990b3;">Hadala Nig Ltd • Procurement Desk</p>
+        <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2990b3;">Hadala Nig Ltd | Procurement Desk</p>
         <h2 style="margin:8px 0 0;font-size:20px;">New Corporate Inquiry (${escapeHtml(payload.referenceCode)})</h2>
       </div>
       <div style="padding:24px;font-size:14px;line-height:1.6;">
         <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
-          <tr><td style="padding:6px 0;color:#5c717c;width:150px;">Reference</td><td style="padding:6px 0;font-weight:bold;">${escapeHtml(payload.referenceCode)}</td></tr>
-          <tr><td style="padding:6px 0;color:#5c717c;">Request Type</td><td style="padding:6px 0;text-transform:uppercase;">${escapeHtml(payload.requestMode)}</td></tr>
-          <tr><td style="padding:6px 0;color:#5c717c;">Division</td><td style="padding:6px 0;">${escapeHtml(division)}</td></tr>
-          <tr><td style="padding:6px 0;color:#5c717c;">Contact Name</td><td style="padding:6px 0;">${escapeHtml(payload.contactName)}</td></tr>
-          ${payload.organizationName ? `<tr><td style="padding:6px 0;color:#5c717c;">Organization</td><td style="padding:6px 0;">${escapeHtml(payload.organizationName)}</td></tr>` : ""}
-          <tr><td style="padding:6px 0;color:#5c717c;">Email</td><td style="padding:6px 0;">${escapeHtml(payload.email)}</td></tr>
-          ${payload.phone ? `<tr><td style="padding:6px 0;color:#5c717c;">Phone</td><td style="padding:6px 0;">${escapeHtml(payload.phone)}</td></tr>` : ""}
-          ${payload.location ? `<tr><td style="padding:6px 0;color:#5c717c;">Location</td><td style="padding:6px 0;">${escapeHtml(payload.location)}</td></tr>` : ""}
-          ${payload.tenderReference ? `<tr><td style="padding:6px 0;color:#5c717c;">Tender Ref.</td><td style="padding:6px 0;">${escapeHtml(payload.tenderReference)}</td></tr>` : ""}
+          <tr><td style="padding:6px 0;color:#5d7079;width:150px;">Reference</td><td style="padding:6px 0;font-weight:bold;">${escapeHtml(payload.referenceCode)}</td></tr>
+          <tr><td style="padding:6px 0;color:#5d7079;">Request Type</td><td style="padding:6px 0;text-transform:uppercase;">${escapeHtml(payload.requestMode)}</td></tr>
+          <tr><td style="padding:6px 0;color:#5d7079;">Division</td><td style="padding:6px 0;">${escapeHtml(division)}</td></tr>
+          <tr><td style="padding:6px 0;color:#5d7079;">Contact Name</td><td style="padding:6px 0;">${escapeHtml(payload.contactName)}</td></tr>
+          ${payload.organizationName ? `<tr><td style="padding:6px 0;color:#5d7079;">Organization</td><td style="padding:6px 0;">${escapeHtml(payload.organizationName)}</td></tr>` : ""}
+          <tr><td style="padding:6px 0;color:#5d7079;">Email</td><td style="padding:6px 0;">${escapeHtml(payload.email)}</td></tr>
+          ${payload.phone ? `<tr><td style="padding:6px 0;color:#5d7079;">Phone</td><td style="padding:6px 0;">${escapeHtml(payload.phone)}</td></tr>` : ""}
+          ${payload.location ? `<tr><td style="padding:6px 0;color:#5d7079;">Location</td><td style="padding:6px 0;">${escapeHtml(payload.location)}</td></tr>` : ""}
+          ${payload.tenderReference ? `<tr><td style="padding:6px 0;color:#5d7079;">Tender Ref.</td><td style="padding:6px 0;">${escapeHtml(payload.tenderReference)}</td></tr>` : ""}
         </table>
-        <div style="background:#f5f8fa;border-left:3px solid #0e6b8a;padding:14px 16px;">
-          <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#5c717c;">Project Brief</p>
+        <div style="background:#f4f7f9;border-left:3px solid #0e6b8a;padding:14px 16px;">
+          <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#5d7079;">Project Brief</p>
           <p style="margin:0;white-space:pre-wrap;">${escapeHtml(payload.message)}</p>
         </div>
       </div>
@@ -95,7 +95,7 @@ export async function sendRfqNotificationEmail(
 
   return sendResendEmail({
     to: [notifyTo],
-    subject: `[${payload.referenceCode}] ${division} — ${payload.contactName}`,
+    subject: `[${payload.referenceCode}] ${division}: ${payload.contactName}`,
     html,
     replyTo: payload.email,
   });
@@ -106,26 +106,26 @@ export async function sendRfqConfirmationEmail(
 ): Promise<{ sent: boolean; skipped?: boolean }> {
   const division = getServiceTitle(payload.serviceSlug);
   const html = `
-    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#091e28;border:1px solid #d9e4ea;">
+    <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#091e28;border:1px solid #dce5ea;">
       <div style="background:#091e28;padding:20px 24px;color:#ffffff;">
         <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2990b3;">Hadala Nig Ltd</p>
         <h2 style="margin:8px 0 0;font-size:20px;">Inquiry Received</h2>
       </div>
       <div style="padding:24px;font-size:14px;line-height:1.6;">
         <p style="margin-top:0;">Dear ${escapeHtml(payload.contactName)},</p>
-        <p>Thank you for contacting <strong>Hadala Nig Ltd</strong>. Your inquiry regarding <strong>${escapeHtml(division)}</strong> has been logged with our Abuja procurement and advisory desk.</p>
-        <p style="background:#f5f8fa;padding:12px 16px;border:1px solid #d9e4ea;">
+        <p>Thank you for contacting <strong>Hadala Nig Ltd</strong>. Your inquiry regarding <strong>${escapeHtml(division)}</strong> has been logged with our Abuja office.</p>
+        <p style="background:#f4f7f9;padding:12px 16px;border:1px solid #dce5ea;">
           <strong>Reference Code:</strong> ${escapeHtml(payload.referenceCode)}
         </p>
-        <p>A member of our team will review your submission and respond using the contact details provided.</p>
-        <p style="margin-bottom:0;color:#5c717c;font-size:12px;">Hadala Nig Ltd (formerly E.T.A Global Projects Ltd)<br/>Emab Plaza, Aminu Kano Crescent, Wuse 2, Abuja, FCT, Nigeria</p>
+        <p>Our team will review your message and respond using your provided contact details.</p>
+        <p style="margin-bottom:0;color:#5d7079;font-size:12px;">Hadala Nig Ltd (formerly E.T.A Global Projects Ltd)<br/>Emab Plaza, Aminu Kano Crescent, Wuse 2, Abuja, FCT, Nigeria</p>
       </div>
     </div>
   `;
 
   return sendResendEmail({
     to: [payload.email],
-    subject: `Hadala Nig Ltd — Inquiry Confirmation (${payload.referenceCode})`,
+    subject: `Hadala Nig Ltd Inquiry Confirmation (${payload.referenceCode})`,
     html,
   });
 }

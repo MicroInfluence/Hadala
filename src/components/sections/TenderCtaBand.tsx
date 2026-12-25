@@ -1,51 +1,41 @@
 import Link from "next/link";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { CompanyProfileConfig } from "@/config/company";
 
 export function TenderCtaBand({ company }: { company: CompanyProfileConfig }) {
   return (
-    <section className="relative overflow-hidden bg-petrol py-16 text-white lg:py-20">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_right,rgba(41,144,179,0.28),transparent_60%)]"
-        aria-hidden="true"
-      />
-      <div className="container-arch relative flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-horizon">
-            Procurement & Advisory Desk
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Ready to Discuss Your Next Fleet, Advisory, or Contracting Mandate?
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-mist/85 sm:text-base">
-            Submit an RFQ, tender pre-qualification request, or consultation
-            brief directly to our Abuja headquarters for structured follow-up.
-          </p>
-        </div>
+    <section className="bg-canvas py-16 lg:py-24">
+      <div className="container-arch">
+        <div className="flex flex-col justify-between gap-8 rounded-3xl bg-petrol px-8 py-12 text-white sm:px-12 lg:flex-row lg:items-center lg:py-16">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Start a Conversation
+            </h2>
+            <p className="mt-3 text-base text-mist/85">
+              Send your fleet, consultancy, or contracting inquiry to our Abuja
+              office.
+            </p>
+          </div>
 
-        <div className="flex flex-col gap-4 sm:flex-row lg:flex-col lg:items-end">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 bg-cerulean px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-horizon"
-          >
-            Submit an Inquiry
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <div className="flex flex-wrap gap-5 text-xs text-mist/85">
-            <a
-              href={`tel:${company.phonePrimary.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-1.5 hover:text-white"
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-canvas px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-mist"
             >
-              <Phone className="h-3.5 w-3.5 text-horizon" />
-              {company.phonePrimary}
-            </a>
-            <a
-              href={`mailto:${company.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-white"
-            >
-              <Mail className="h-3.5 w-3.5 text-horizon" />
-              {company.email}
-            </a>
+              Request a Proposal
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <div className="flex flex-wrap gap-5 text-sm text-mist/80">
+              <a
+                href={`tel:${company.phonePrimary.replace(/\s+/g, "")}`}
+                className="hover:text-white"
+              >
+                {company.phonePrimary}
+              </a>
+              <a href={`mailto:${company.email}`} className="hover:text-white">
+                {company.email}
+              </a>
+            </div>
           </div>
         </div>
       </div>

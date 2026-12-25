@@ -3,15 +3,22 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { TenderCtaBand } from "@/components/sections/TenderCtaBand";
-import { BOARD_DIRECTORS, CORE_PILLARS, VERIFIED_CLIENTS } from "@/config/company";
+import {
+  ABOUT_COMMITMENT,
+  ABOUT_INTRO,
+  BOARD_DIRECTORS,
+  CORE_PILLARS,
+  VERIFIED_CLIENTS,
+  WHAT_SETS_US_APART,
+} from "@/config/company";
 import { getCompanySettingsAsync } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Company Profile",
+  title: "About",
   description:
-    "About Hadala Nig Ltd (formerly E.T.A Global Projects Ltd) — Abuja-based multi-sector vehicle supply, consultancy, and contracting enterprise.",
+    "About Hadala Nig Ltd, formerly E.T.A Global Projects Ltd. Vision, values, commitment, and leadership team.",
 };
 
 export default async function AboutPage() {
@@ -32,103 +39,119 @@ export default async function AboutPage() {
     { label: "Headquarters", value: `${company.address}, ${company.cityState}` },
     {
       label: "Core Divisions",
-      value: "Vehicle Solutions, General Consultancies & General Contracting",
+      value: "Vehicle Solutions, General Consultancies, and General Contracting",
     },
     { label: "Office Hours", value: company.officeHours },
-    { label: "Direct Desk", value: `${company.phonePrimary} / ${company.email}` },
+    { label: "Contact", value: `${company.phonePrimary} | ${company.email}` },
   ];
 
   return (
     <>
       <PageHero
-        eyebrow="About Hadala Nig Ltd"
-        title="An Institutional Partner Built on Integrity, Evolution & Execution"
-        lead={`Formerly operating as ${company.formerName}, ${company.legalName} delivers high-standard vehicle supply, strategic consultancy, and turnkey contracting across Nigeria.`}
-        meta={`Headquartered in ${company.cityState}`}
+        eyebrow="About Us"
+        title="Hadala Nig Ltd"
+        lead={ABOUT_INTRO}
       />
 
-      {/* Profile Overview */}
+      {/* Vision and Commitment */}
       <section className="bg-canvas py-16 lg:py-24">
-        <div className="container-arch grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cerulean">
-              Our Heritage & Vision
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              From Proven Roots to Multi-Sector Corporate Authority
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-slate-body sm:text-base">
-              {company.legalName} carries forward a track record originally
-              established under{" "}
-              <strong className="font-semibold text-ink">
-                {company.formerName}
-              </strong>
-              . Over successive mandates, we have grown into a versatile,
-              client-aligned enterprise serving federal agencies, security
-              institutions, multilateral bodies, and corporate organizations.
-            </p>
-            <div className="mt-6 border-l-2 border-cerulean bg-surface p-5">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cerulean">
-                Vision Statement
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-ink">
+        <div className="container-arch grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-8 lg:col-span-6">
+            <div>
+              <h2 className="text-2xl font-bold text-ink sm:text-3xl">
+                Our Vision
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-body">
                 {company.vision}
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap gap-4">
+
+            <div className="border-l-2 border-cerulean pl-5">
+              <h3 className="text-base font-semibold text-ink">
+                Our Commitment
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-body">
+                {ABOUT_COMMITMENT}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 bg-petrol px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cerulean"
+                className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover"
               >
-                Review Executed Contracts
+                View Gallery and Projects
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/standards"
-                className="inline-flex items-center border border-hairline-strong px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-cerulean hover:text-cerulean"
+                href="/leadership"
+                className="text-sm font-semibold text-ink hover:text-cerulean"
               >
-                Standards & Governance
+                Meet Our Team
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-surface">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-surface">
               <Image
                 src="/images/about/abuja-hq.jpg"
-                alt="Hadala Nig Ltd Abuja corporate headquarters district"
+                alt="Abuja business district"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-muted">
-              Corporate Operations Hub • Wuse 2, Abuja, FCT
+            <p className="mt-3 text-xs text-slate-muted">
+              Wuse 2, Abuja, FCT, Nigeria
             </p>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Hadala */}
-      <section className="border-y border-hairline bg-surface py-16 lg:py-24">
+      {/* What Sets Us Apart */}
+      <section className="bg-surface py-16 lg:py-20">
         <div className="container-arch">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cerulean">
-            Operating Principles
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Why Institutions Choose Hadala Nig Ltd
+          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            What Sets Us Apart
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {WHAT_SETS_US_APART.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col rounded-2xl border border-hairline bg-canvas p-7"
+              >
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-body">
+                  {item.summary}
+                </p>
+                <Link
+                  href={item.href}
+                  className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cerulean hover:text-ink"
+                >
+                  Learn more
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section className="bg-canvas py-16 lg:py-20">
+        <div className="container-arch">
+          <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Our Values
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {CORE_PILLARS.map((pillar) => (
-              <div key={pillar.number} className="bg-canvas p-7">
-                <span className="font-mono text-xs font-bold tracking-[0.16em] text-cerulean">
-                  {pillar.number}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold text-ink">
+              <div key={pillar.title} className="border-t-2 border-cerulean pt-5">
+                <h3 className="text-lg font-semibold text-ink">
                   {pillar.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-body">
+                <p className="mt-2 text-sm leading-relaxed text-slate-body">
                   {pillar.summary}
                 </p>
               </div>
@@ -137,68 +160,65 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Board of Directors */}
-      <section className="border-b border-hairline bg-canvas py-16 lg:py-24">
+      {/* Meet Our Team */}
+      <section className="bg-surface py-16 lg:py-24">
         <div className="container-arch">
-          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cerulean">
-                Executive Leadership
-              </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Board of Directors
+              <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Meet Our Team
               </h2>
+              <p className="mt-2 text-sm text-slate-body">
+                The leadership driving Hadala Nig Ltd.
+              </p>
             </div>
             <Link
               href="/leadership"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-cerulean hover:text-cerulean-hover"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-cerulean hover:text-ink"
             >
-              View Governance & Leadership
+              Leadership Page
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
             {BOARD_DIRECTORS.map((member) => (
-              <div
-                key={member.name}
-                className="border border-hairline bg-surface p-7"
-              >
-                <div className="inline-flex h-12 w-12 items-center justify-center bg-petrol font-mono text-sm font-bold tracking-[0.1em] text-mist">
-                  {member.initials}
+              <article key={member.name} className="flex flex-col">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-surface-alt">
+                  <Image
+                    src={member.photo}
+                    alt={`${member.name}, ${member.role}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-top"
+                  />
                 </div>
                 <h3 className="mt-5 text-lg font-semibold text-ink">
                   {member.name}
                 </h3>
-                <p className="mt-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cerulean">
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-cerulean">
                   {member.role}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-body">
-                  {member.focus}
-                </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Corporate Fact Sheet & Clients */}
+      {/* Corporate Details & Clients */}
       <section className="bg-canvas py-16 lg:py-24">
         <div className="container-arch grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cerulean">
-              Corporate Profile Sheet
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              Procurement Readiness & Details
+            <h2 className="text-2xl font-bold text-ink sm:text-3xl">
+              Corporate Details
             </h2>
-            <dl className="mt-6 divide-y divide-hairline border border-hairline">
+            <dl className="mt-6 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-canvas">
               {factRows.map((row) => (
                 <div
                   key={row.label}
-                  className="grid grid-cols-1 gap-1 bg-canvas px-5 py-4 sm:grid-cols-3 sm:gap-4"
+                  className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3 sm:gap-4"
                 >
-                  <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-muted">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-muted">
                     {row.label}
                   </dt>
                   <dd className="text-sm font-medium text-ink sm:col-span-2">
@@ -210,27 +230,32 @@ export default async function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cerulean">
-              Verified Engagements
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
-              Institutional Clients
+            <h2 className="text-2xl font-bold text-ink sm:text-3xl">
+              Selected Clients
             </h2>
             <div className="mt-6 space-y-4">
               {VERIFIED_CLIENTS.map((client) => (
                 <div
                   key={client.acronym}
-                  className="border border-hairline bg-surface p-5"
+                  className="flex items-center gap-4 rounded-2xl border border-hairline bg-surface p-5"
                 >
-                  <p className="font-mono text-xs font-bold tracking-[0.14em] text-cerulean">
-                    {client.acronym}
-                  </p>
-                  <p className="mt-1 text-base font-semibold text-ink">
-                    {client.name}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-body">
-                    {client.engagement}
-                  </p>
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white">
+                    <Image
+                      src={client.logo}
+                      alt={client.name}
+                      fill
+                      sizes="48px"
+                      className="object-contain p-1"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-ink">
+                      {client.name} ({client.acronym})
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-body">
+                      {client.engagement}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

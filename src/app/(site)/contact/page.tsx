@@ -6,9 +6,9 @@ import { getCompanySettingsAsync } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Contact & Tenders",
+  title: "Contact",
   description:
-    "Contact Hadala Nig Ltd in Wuse 2, Abuja, FCT for fleet procurement proposals, consultancy engagements, and general contracting tenders.",
+    "Contact Hadala Nig Ltd in Wuse 2, Abuja for proposals, tenders, and consultations.",
 };
 
 export default async function ContactPage({
@@ -24,9 +24,9 @@ export default async function ContactPage({
   return (
     <>
       <PageHero
-        eyebrow="Contact & Procurement Desk"
-        title="Initiate a Proposal, Tender, or Consultation"
-        lead="Submit your mandate details directly to our Abuja corporate office. Every inquiry receives a tracked reference code."
+        eyebrow="Contact"
+        title="Speak With Our Abuja Office"
+        lead="Send a proposal request, tender reference, or consultation brief."
       />
 
       <section className="bg-canvas py-16 lg:py-24">
@@ -36,11 +36,8 @@ export default async function ContactPage({
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
-            <div className="border border-hairline bg-surface p-7">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
-                Abuja Headquarters
-              </p>
-              <h2 className="mt-2 text-xl font-bold text-ink">
+            <div className="rounded-3xl border border-hairline bg-surface p-8">
+              <h2 className="text-xl font-bold text-ink">
                 {company.legalName}
               </h2>
               <p className="mt-1 text-xs text-slate-muted">
@@ -89,17 +86,6 @@ export default async function ContactPage({
                   <span>{company.officeHours}</span>
                 </li>
               </ul>
-            </div>
-
-            <div className="border border-petrol bg-petrol p-7 text-white">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-horizon">
-                Institutional Notice
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-mist/85">
-                For formal government tender invitations requiring hard-copy
-                pre-qualification packs or CAC/tax clearance dossiers, reference
-                your lot number in the form or call our Wuse 2 desk directly.
-              </p>
             </div>
           </aside>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import type { RepresentativeProject } from "@/data/projects";
 
 interface AdminProjectsTabProps {
@@ -34,7 +34,7 @@ export function AdminProjectsTab({ projects, onChange }: AdminProjectsTabProps) 
       "general-contracts": "General Contracts",
     };
     const imageMap = {
-      "vehicle-solutions": "/images/services/vehicle-solutions.jpg",
+      "vehicle-solutions": "/images/gallery/hala-photo-car.png",
       "general-consultancies": "/images/services/general-consultancies.jpg",
       "general-contracts": "/images/projects/bcda-borehole-edo.jpg",
     };
@@ -206,19 +206,18 @@ export function AdminProjectsTab({ projects, onChange }: AdminProjectsTabProps) 
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-bold text-cerulean">
+                <span className="text-xs font-bold text-cerulean">
                   {p.code}
                 </span>
                 {p.verified && (
-                  <span className="inline-flex items-center gap-1 bg-mist px-2 py-0.5 text-[10px] font-semibold uppercase text-cerulean">
-                    <CheckCircle2 className="h-3 w-3" />
-                    Verified
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-steel">
+                    | Verified
                   </span>
                 )}
               </div>
               <p className="mt-1 text-sm font-semibold text-ink">{p.title}</p>
               <p className="text-xs text-slate-muted">
-                {p.client} • {p.category} • {p.status}
+                {p.client} | {p.category} | {p.status}
               </p>
             </div>
             <button

@@ -1,39 +1,37 @@
+import Image from "next/image";
 import { VERIFIED_CLIENTS } from "@/config/company";
 
 export function ClientsStrip() {
   return (
-    <section className="border-b border-hairline bg-surface py-12 lg:py-14">
+    <section className="border-y border-hairline bg-surface/60 py-12">
       <div className="container-arch">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
-              Institutional Track Record
-            </p>
-            <h2 className="mt-1.5 text-xl font-semibold text-ink sm:text-2xl">
-              Selected Agencies & Multilateral Partners Served
-            </h2>
-          </div>
-          <p className="max-w-sm text-xs leading-relaxed text-slate-muted">
-            Executed mandates delivered across security mobility, community
-            water infrastructure, and continental capacity building.
-          </p>
-        </div>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-muted">
+          Selected Clients
+        </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
           {VERIFIED_CLIENTS.map((client) => (
-            <div key={client.acronym} className="bg-canvas p-6">
-              <p className="font-mono text-xs font-bold tracking-[0.14em] text-cerulean">
-                {client.acronym}
-              </p>
-              <h3 className="mt-2 text-base font-semibold text-ink">
-                {client.name}
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-body">
-                {client.engagement}
-              </p>
-              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-muted">
-                {client.sector}
-              </p>
+            <div
+              key={client.acronym}
+              className="flex items-center gap-4 rounded-2xl border border-hairline bg-canvas p-5"
+            >
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white">
+                <Image
+                  src={client.logo}
+                  alt={client.name}
+                  fill
+                  sizes="56px"
+                  className="object-contain p-1"
+                />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-ink">
+                  {client.name} ({client.acronym})
+                </p>
+                <p className="mt-0.5 text-xs text-slate-body">
+                  {client.engagement}
+                </p>
+              </div>
             </div>
           ))}
         </div>

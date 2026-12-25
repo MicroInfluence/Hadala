@@ -7,8 +7,7 @@ interface LogoProps {
 }
 
 /**
- * Recreates Hadala Nig Ltd's signature double-outlined petrol-teal geometric
- * wordmark in crisp vector SVG paired with a refined corporate sub-label.
+ * Vector SVG recreation of Hadala Nig Ltd's double-outlined petrol-teal wordmark.
  */
 export function Logo({
   variant = "light",
@@ -22,8 +21,8 @@ export function Logo({
   const fill = isDark ? "#2990b3" : "#0e6b8a";
   const subColor = isDark ? "text-mist/80" : "text-steel";
 
-  const svgWidth = compact ? 152 : 178;
-  const svgHeight = compact ? 28 : 34;
+  const svgWidth = compact ? 148 : 172;
+  const svgHeight = compact ? 27 : 32;
 
   const content = (
     <span className="inline-flex flex-col items-start select-none">
@@ -35,11 +34,10 @@ export function Logo({
         aria-label="HADALA"
         className="block overflow-visible"
       >
-        {/* Outer architectural steel-teal contour */}
         <text
           x="3"
           y="46"
-          fontFamily="var(--font-plus-jakarta), 'Arial Black', sans-serif"
+          fontFamily="var(--font-outfit), 'Arial Black', sans-serif"
           fontSize="50"
           fontWeight="800"
           letterSpacing="5.5"
@@ -51,11 +49,10 @@ export function Logo({
         >
           HADALA
         </text>
-        {/* Inner crisp double-outline halo matching heritage wordmark */}
         <text
           x="3"
           y="46"
-          fontFamily="var(--font-plus-jakarta), 'Arial Black', sans-serif"
+          fontFamily="var(--font-outfit), 'Arial Black', sans-serif"
           fontSize="50"
           fontWeight="800"
           letterSpacing="5.5"
@@ -69,7 +66,7 @@ export function Logo({
         </text>
       </svg>
       <span
-        className={`mt-0.5 pl-[3px] font-mono text-[9px] font-semibold uppercase tracking-[0.28em] ${subColor}`}
+        className={`mt-0.5 pl-[3px] text-[9px] font-semibold uppercase tracking-[0.26em] ${subColor}`}
       >
         Nigeria Limited
       </span>

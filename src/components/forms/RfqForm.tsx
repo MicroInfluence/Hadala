@@ -25,16 +25,16 @@ declare global {
 }
 
 const MODES = [
-  { key: "rfq", label: "Request Proposal" },
-  { key: "tender", label: "Tender / Pre-Qualification" },
-  { key: "consultation", label: "Advisory Consultation" },
+  { key: "rfq", label: "Proposal" },
+  { key: "tender", label: "Tender" },
+  { key: "consultation", label: "Consultation" },
 ] as const;
 
 const SUBJECTS = [
   { value: "vehicle-solutions", label: "Comprehensive Vehicle Solutions" },
   { value: "general-consultancies", label: "General Consultancies" },
   { value: "general-contracts", label: "General Contracting Services" },
-  { value: "general-inquiry", label: "General Corporate Inquiry" },
+  { value: "general-inquiry", label: "General Inquiry" },
 ];
 
 export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubject?: string }) {
@@ -178,24 +178,17 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
 
   if (submittedRef) {
     return (
-      <div className="border border-hairline bg-surface p-8 sm:p-10">
-        <div className="inline-flex h-12 w-12 items-center justify-center bg-cerulean text-white">
-          <CheckCircle2 className="h-6 w-6" />
-        </div>
-        <h2 className="mt-5 text-2xl font-bold text-ink">
-          Inquiry Logged Successfully
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-body">
-          Thank you for reaching out to Hadala Nig Ltd. Your submission has been
-          routed to our Abuja procurement and advisory desk.
+      <div className="rounded-3xl border border-hairline bg-surface p-8 sm:p-10">
+        <CheckCircle2 className="h-10 w-10 text-cerulean" />
+        <h2 className="mt-4 text-2xl font-bold text-ink">Inquiry Received</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-body">
+          Your submission has been logged with our Abuja office.
         </p>
-        <div className="mt-6 border border-hairline bg-canvas p-5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-muted">
-            Tracking Reference
+        <div className="mt-6 rounded-xl border border-hairline bg-canvas p-5">
+          <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-muted">
+            Reference Code
           </p>
-          <p className="mt-1 font-mono text-lg font-bold text-cerulean">
-            {submittedRef}
-          </p>
+          <p className="mt-1 text-lg font-bold text-cerulean">{submittedRef}</p>
         </div>
         <button
           type="button"
@@ -206,18 +199,21 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             setConsent(false);
             void loadChallenge();
           }}
-          className="mt-7 inline-flex items-center gap-2 border border-hairline-strong px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:border-cerulean hover:text-cerulean"
+          className="mt-7 rounded-full border border-hairline-strong px-6 py-2.5 text-sm font-semibold text-ink hover:border-cerulean hover:text-cerulean"
         >
-          Submit Another Inquiry
+          Send Another Inquiry
         </button>
       </div>
     );
   }
 
+  const inputClass =
+    "mt-2 w-full rounded-lg border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none";
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-hairline bg-canvas p-6 sm:p-8 lg:p-10"
+      className="rounded-3xl border border-hairline bg-canvas p-6 sm:p-8 lg:p-10"
       noValidate
     >
       {turnstileSiteKey && (
@@ -228,17 +224,16 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         />
       )}
 
-      {/* Mode Switcher */}
       <div className="flex flex-wrap gap-2 border-b border-hairline pb-6">
         {MODES.map((m) => (
           <button
             key={m.key}
             type="button"
             onClick={() => setRequestMode(m.key)}
-            className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors ${
+            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
               requestMode === m.key
-                ? "border-petrol bg-petrol text-white"
-                : "border-hairline bg-surface text-ink hover:border-cerulean hover:text-cerulean"
+                ? "bg-petrol text-white"
+                : "border border-hairline bg-surface text-ink hover:border-cerulean hover:text-cerulean"
             }`}
           >
             {m.label}
@@ -249,7 +244,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
       {errorMessage && (
         <div
           role="alert"
-          className="mt-6 border border-error/30 bg-error/5 px-4 py-3 text-sm font-medium text-error"
+          className="mt-6 rounded-lg border border-error/30 bg-error/5 px-4 py-3 text-sm font-medium text-error"
         >
           {errorMessage}
         </div>
@@ -259,15 +254,15 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div className="sm:col-span-2">
           <label
             htmlFor="rfq-subject"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
-            Division / Subject *
+            Service *
           </label>
           <select
             id="rfq-subject"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            className={inputClass}
           >
             {SUBJECTS.map((s) => (
               <option key={s.value} value={s.value}>
@@ -280,7 +275,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div>
           <label
             htmlFor="rfq-name"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
             Full Name *
           </label>
@@ -290,8 +285,8 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Engr. / Dr. / Full Name"
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            placeholder="Your full name"
+            className={inputClass}
           />
           {fieldErrors.name && (
             <p className="mt-1 text-xs text-error">{fieldErrors.name}</p>
@@ -301,26 +296,26 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div>
           <label
             htmlFor="rfq-org"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
-            Organization / Agency
+            Organization
           </label>
           <input
             id="rfq-org"
             type="text"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Ministry, Agency, or Company"
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            placeholder="Agency or company"
+            className={inputClass}
           />
         </div>
 
         <div>
           <label
             htmlFor="rfq-email"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
-            Business Email *
+            Email *
           </label>
           <input
             id="rfq-email"
@@ -329,7 +324,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@organization.org"
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            className={inputClass}
           />
           {fieldErrors.email && (
             <p className="mt-1 text-xs text-error">{fieldErrors.email}</p>
@@ -339,9 +334,9 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div>
           <label
             htmlFor="rfq-phone"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
-            Phone Number
+            Phone
           </label>
           <input
             id="rfq-phone"
@@ -349,7 +344,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+234 800 000 0000"
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            className={inputClass}
           />
           {fieldErrors.phone && (
             <p className="mt-1 text-xs text-error">{fieldErrors.phone}</p>
@@ -359,9 +354,9 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div>
           <label
             htmlFor="rfq-location"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
-            Project / Delivery Location
+            Location
           </label>
           <input
             id="rfq-location"
@@ -369,7 +364,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Abuja, Edo State, Nationwide"
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            className={inputClass}
           />
         </div>
 
@@ -377,17 +372,17 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
           <div>
             <label
               htmlFor="rfq-tender-ref"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+              className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
             >
-              Tender / Lot Reference
+              Tender Reference
             </label>
             <input
               id="rfq-tender-ref"
               type="text"
               value={tenderReference}
               onChange={(e) => setTenderReference(e.target.value)}
-              placeholder="e.g. MDA/PROC/2026/LOT-02"
-              className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+              placeholder="MDA/PROC/2026/LOT-02"
+              className={inputClass}
             />
           </div>
         )}
@@ -395,9 +390,9 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div className="sm:col-span-2">
           <label
             htmlFor="rfq-message"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
           >
-            Scope / Inquiry Brief *
+            Message *
           </label>
           <textarea
             id="rfq-message"
@@ -405,8 +400,8 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Outline required vehicle specifications, advisory workshop goals, or contracting scope..."
-            className="mt-2 w-full border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none"
+            placeholder="Describe your vehicle, consultancy, or contracting requirements."
+            className={inputClass}
           />
           {fieldErrors.message && (
             <p className="mt-1 text-xs text-error">{fieldErrors.message}</p>
@@ -414,7 +409,6 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         </div>
       </div>
 
-      {/* Honeypot field hidden from human users */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="company-website">Company Website</label>
         <input
@@ -437,13 +431,15 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-1 h-4 w-4 accent-cerulean"
         />
-        <label htmlFor="rfq-consent" className="text-xs leading-relaxed text-slate-body">
-          I agree that Hadala Nig Ltd may process this inquiry in accordance with
-          the{" "}
+        <label
+          htmlFor="rfq-consent"
+          className="text-xs leading-relaxed text-slate-body"
+        >
+          I consent to Hadala Nig Ltd processing this inquiry under the{" "}
           <Link href="/privacy-policy" className="font-semibold text-cerulean underline">
-            Privacy Policy (NDPA 2023)
-          </Link>{" "}
-          solely to respond to my request.
+            Privacy Policy
+          </Link>
+          .
         </label>
       </div>
       {fieldErrors.consent && (
@@ -454,16 +450,16 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 bg-petrol px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cerulean disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-cerulean px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover disabled:opacity-60"
         >
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Submitting...
+              Sending...
             </>
           ) : (
             <>
-              Send Inquiry to Abuja Desk
+              Send Inquiry
               <ArrowRight className="h-4 w-4" />
             </>
           )}

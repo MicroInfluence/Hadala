@@ -63,7 +63,7 @@ test("sanitize helpers strip control bytes, NUL, and enforce lengths", () => {
   );
   assert.equal(normalizeEmail("  Procurement@Hadala.COM.NG "), "procurement@hadala.com.ng");
   assert.equal(normalizePhone(" +234 (806) 315-9213abc "), "+234 (806) 315-9213");
-  assert.equal(isSafeUrl("/images/services/vehicle-solutions.jpg"), true);
+  assert.equal(isSafeUrl("/images/gallery/hala-photo-car.png"), true);
   assert.equal(isSafeUrl("https://hadala.com.ng/profile.pdf"), true);
   assert.equal(isSafeUrl("javascript:alert(1)"), false);
   assert.equal(isSafeUrl("data:text/html,<script>"), false);
