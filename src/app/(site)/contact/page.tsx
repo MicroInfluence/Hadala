@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { RfqForm } from "@/components/forms/RfqForm";
 import { getCompanySettingsAsync } from "@/lib/db";
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact Hadala Nig Ltd in Wuse 2, Abuja for proposals, tenders, and consultations.",
+    "Contact Hadala Nig Ltd in Wuse 2, Abuja for vehicle supply, consultancies, and general contracts.",
 };
 
 export default async function ContactPage({
@@ -25,37 +25,30 @@ export default async function ContactPage({
     <>
       <PageHero
         eyebrow="Contact"
-        title="Speak With Our Abuja Office"
-        lead="Send a proposal request, tender reference, or consultation brief."
+        title="Get in Touch"
+        lead="Send a message or reach our Abuja office directly."
       />
 
-      <section className="bg-canvas py-16 lg:py-24">
-        <div className="container-arch grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="bg-canvas py-12 lg:py-16">
+        <div className="container-arch grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8">
             <RfqForm defaultSubject={params.service} />
           </div>
 
-          <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-lg border border-hairline bg-surface p-8">
-              <h2 className="text-xl font-bold text-ink">
-                {company.legalName}
-              </h2>
-              <p className="mt-1 text-xs text-slate-muted">
-                Formerly {company.formerName}
-              </p>
+          <aside className="lg:col-span-4">
+            <div className="rounded-lg border border-hairline bg-surface p-6">
+              <h2 className="text-xl text-ink">{company.legalName}</h2>
 
-              <ul className="mt-6 space-y-4 text-sm text-slate-body">
-                <li className="flex items-start gap-3">
+              <ul className="mt-4 space-y-3 text-sm text-slate-body">
+                <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cerulean" />
                   <span>
-                    {company.address}
-                    <br />
-                    {company.cityState}
+                    {company.address}, {company.cityState}
                   </span>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-2.5">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-cerulean" />
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     <a
                       href={`tel:${company.phonePrimary.replace(/\s+/g, "")}`}
                       className="block font-medium text-ink hover:text-cerulean"
@@ -72,7 +65,7 @@ export default async function ContactPage({
                     )}
                   </div>
                 </li>
-                <li className="flex items-center gap-3">
+                <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-cerulean" />
                   <a
                     href={`mailto:${company.email}`}
@@ -80,10 +73,6 @@ export default async function ContactPage({
                   >
                     {company.email}
                   </a>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-cerulean" />
-                  <span>{company.officeHours}</span>
                 </li>
               </ul>
             </div>

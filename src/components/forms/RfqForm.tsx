@@ -24,32 +24,26 @@ declare global {
   }
 }
 
-const MODES = [
-  { key: "rfq", label: "Proposal" },
-  { key: "tender", label: "Tender" },
-  { key: "consultation", label: "Consultation" },
-] as const;
-
 const SUBJECTS = [
-  { value: "vehicle-solutions", label: "Comprehensive Vehicle Solutions" },
+  { value: "vehicle-solutions", label: "Vehicle Solutions" },
   { value: "general-consultancies", label: "General Consultancies" },
-  { value: "general-contracts", label: "General Contracting Services" },
+  { value: "general-contracts", label: "General Contracts" },
   { value: "general-inquiry", label: "General Inquiry" },
 ];
 
-export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubject?: string }) {
+export function RfqForm({
+  defaultSubject = "vehicle-solutions",
+}: {
+  defaultSubject?: string;
+}) {
   const initialSubject = SUBJECTS.some((s) => s.value === defaultSubject)
     ? defaultSubject
     : "general-inquiry";
 
-  const [requestMode, setRequestMode] = useState<(typeof MODES)[number]["key"]>("rfq");
   const [subject, setSubject] = useState(initialSubject);
   const [name, setName] = useState("");
-  const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [location, setLocation] = useState("");
-  const [tenderReference, setTenderReference] = useState("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [companyWebsite, setCompanyWebsite] = useState("");
@@ -99,7 +93,12 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
   }, []);
 
   useEffect(() => {
-    if (!turnstileSiteKey || !turnstileLoaded || !turnstileRef.current || !window.turnstile) {
+    if (
+      !turnstileSiteKey ||
+      !turnstileLoaded ||
+      !turnstileRef.current ||
+      !window.turnstile
+    ) {
       return;
     }
     if (widgetIdRef.current) return;
@@ -131,14 +130,14 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          requestMode,
+          requestMode: "rfq",
           subject,
           name,
-          organization,
+          organization: "",
           email,
           phone,
-          location,
-          tenderReference,
+          location: "",
+          tenderReference: "",
           message,
           consent,
           companyWebsite,
@@ -156,7 +155,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
       };
 
       if (!res.ok || !data.ok) {
-        setErrorMessage(data.message ?? "Unable to submit your inquiry.");
+        setErrorMessage(data.message ?? "Unable to submit your message.");
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         if (data.code === "CHALLENGE_EXPIRED") {
           void loadChallenge();
@@ -178,42 +177,35 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
 
   if (submittedRef) {
     return (
-      <div className="rounded-lg border border-hairline bg-surface p-8 sm:p-10">
-        <CheckCircle2 className="h-10 w-10 text-cerulean" />
-        <h2 className="mt-4 text-2xl font-bold text-ink">Inquiry Received</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-body">
-          Your submission has been logged with our Abuja office.
+      <div className="rounded-lg border border-hairline bg-surface p-6 sm:p-8">
+        <CheckCircle2 className="h-9 w-9 text-cerulean" />
+        <h2 className="mt-3 text-2xl text-ink">Message Sent</h2>
+        <p className="mt-1.5 text-sm text-slate-body">
+          Reference: <span className="font-semibold text-cerulean">{submittedRef}</span>
         </p>
-        <div className="mt-6 rounded-xl border border-hairline bg-canvas p-5">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate-muted">
-            Reference Code
-          </p>
-          <p className="mt-1 text-lg font-bold text-cerulean">{submittedRef}</p>
-        </div>
         <button
           type="button"
           onClick={() => {
             setSubmittedRef("");
             setMessage("");
-            setTenderReference("");
             setConsent(false);
             void loadChallenge();
           }}
-          className="mt-7 rounded-md border border-hairline-strong px-6 py-2.5 text-sm font-medium text-ink hover:border-cerulean hover:text-cerulean"
+          className="mt-6 rounded-md border border-hairline-strong px-5 py-2.5 text-sm font-medium text-ink hover:border-cerulean hover:text-cerulean"
         >
-          Send Another Inquiry
+          Send Another Message
         </button>
       </div>
     );
   }
 
   const inputClass =
-    "mt-2 w-full rounded-lg border border-hairline-strong bg-canvas px-4 py-3 text-sm text-ink focus:border-cerulean focus:outline-none";
+    "mt-1.5 w-full rounded-md border border-hairline-strong bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-cerulean focus:outline-none";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-lg border border-hairline bg-canvas p-6 sm:p-8 lg:p-10"
+      className="rounded-lg border border-hairline bg-canvas p-5 sm:p-7"
       noValidate
     >
       {turnstileSiteKey && (
@@ -224,39 +216,22 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         />
       )}
 
-      <div className="flex flex-wrap gap-2 border-b border-hairline pb-6">
-        {MODES.map((m) => (
-          <button
-            key={m.key}
-            type="button"
-            onClick={() => setRequestMode(m.key)}
-            className={`rounded-md px-4 py-2 text-xs font-medium transition-colors ${
-              requestMode === m.key
-                ? "bg-petrol text-white"
-                : "border border-hairline bg-surface text-ink hover:border-cerulean hover:text-cerulean"
-            }`}
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
-
       {errorMessage && (
         <div
           role="alert"
-          className="mt-6 rounded-lg border border-error/30 bg-error/5 px-4 py-3 text-sm font-medium text-error"
+          className="mb-4 rounded-md border border-error/30 bg-error/5 px-3.5 py-2.5 text-sm text-error"
         >
           {errorMessage}
         </div>
       )}
 
-      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label
             htmlFor="rfq-subject"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.08em] text-steel"
           >
-            Service *
+            Service
           </label>
           <select
             id="rfq-subject"
@@ -272,10 +247,10 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
           </select>
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label
             htmlFor="rfq-name"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.08em] text-steel"
           >
             Full Name *
           </label>
@@ -285,7 +260,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your full name"
+            placeholder="Your name"
             className={inputClass}
           />
           {fieldErrors.name && (
@@ -295,25 +270,8 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
 
         <div>
           <label
-            htmlFor="rfq-org"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
-          >
-            Organization
-          </label>
-          <input
-            id="rfq-org"
-            type="text"
-            value={organization}
-            onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Agency or company"
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label
             htmlFor="rfq-email"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.08em] text-steel"
           >
             Email *
           </label>
@@ -323,7 +281,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@organization.org"
+            placeholder="name@company.com"
             className={inputClass}
           />
           {fieldErrors.email && (
@@ -334,7 +292,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <div>
           <label
             htmlFor="rfq-phone"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.08em] text-steel"
           >
             Phone
           </label>
@@ -351,56 +309,20 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
           )}
         </div>
 
-        <div>
-          <label
-            htmlFor="rfq-location"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
-          >
-            Location
-          </label>
-          <input
-            id="rfq-location"
-            type="text"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="Abuja, Edo State, Nationwide"
-            className={inputClass}
-          />
-        </div>
-
-        {requestMode === "tender" && (
-          <div>
-            <label
-              htmlFor="rfq-tender-ref"
-              className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
-            >
-              Tender Reference
-            </label>
-            <input
-              id="rfq-tender-ref"
-              type="text"
-              value={tenderReference}
-              onChange={(e) => setTenderReference(e.target.value)}
-              placeholder="MDA/PROC/2026/LOT-02"
-              className={inputClass}
-            />
-          </div>
-        )}
-
         <div className="sm:col-span-2">
           <label
             htmlFor="rfq-message"
-            className="block text-xs font-semibold uppercase tracking-[0.1em] text-steel"
+            className="block text-xs font-semibold uppercase tracking-[0.08em] text-steel"
           >
             Message *
           </label>
           <textarea
             id="rfq-message"
-            rows={5}
+            rows={4}
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Describe your vehicle, consultancy, or contracting requirements."
+            placeholder="How can we help?"
             className={inputClass}
           />
           {fieldErrors.message && (
@@ -421,21 +343,21 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         />
       </div>
 
-      {turnstileSiteKey && <div ref={turnstileRef} className="mt-5" />}
+      {turnstileSiteKey && <div ref={turnstileRef} className="mt-4" />}
 
-      <div className="mt-6 flex items-start gap-3">
+      <div className="mt-4 flex items-start gap-2.5">
         <input
           id="rfq-consent"
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-1 h-4 w-4 accent-cerulean"
+          className="mt-0.5 h-4 w-4 accent-cerulean"
         />
         <label
           htmlFor="rfq-consent"
           className="text-xs leading-relaxed text-slate-body"
         >
-          I consent to Hadala Nig Ltd processing this inquiry under the{" "}
+          I agree to the{" "}
           <Link href="/privacy-policy" className="font-semibold text-cerulean underline">
             Privacy Policy
           </Link>
@@ -446,11 +368,11 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <p className="mt-1 text-xs text-error">{fieldErrors.consent}</p>
       )}
 
-      <div className="mt-8">
+      <div className="mt-5">
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-cerulean px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-cerulean px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover disabled:opacity-60 sm:w-auto"
         >
           {submitting ? (
             <>
@@ -459,7 +381,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             </>
           ) : (
             <>
-              Send Inquiry
+              Send Message
               <ArrowRight className="h-4 w-4" />
             </>
           )}
