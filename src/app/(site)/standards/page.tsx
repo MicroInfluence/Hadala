@@ -69,7 +69,7 @@ export default async function StandardsPage() {
           {FRAMEWORKS.map((item) => (
             <article
               key={item.title}
-              className="rounded-2xl border border-hairline bg-surface p-8 lg:p-10"
+              className="rounded-lg border border-hairline bg-surface p-8 lg:p-10"
             >
               <h2 className="text-xl font-semibold text-ink">{item.title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-body">

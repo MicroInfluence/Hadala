@@ -178,7 +178,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
 
   if (submittedRef) {
     return (
-      <div className="rounded-3xl border border-hairline bg-surface p-8 sm:p-10">
+      <div className="rounded-lg border border-hairline bg-surface p-8 sm:p-10">
         <CheckCircle2 className="h-10 w-10 text-cerulean" />
         <h2 className="mt-4 text-2xl font-bold text-ink">Inquiry Received</h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-body">
@@ -199,7 +199,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             setConsent(false);
             void loadChallenge();
           }}
-          className="mt-7 rounded-full border border-hairline-strong px-6 py-2.5 text-sm font-semibold text-ink hover:border-cerulean hover:text-cerulean"
+          className="mt-7 rounded-md border border-hairline-strong px-6 py-2.5 text-sm font-medium text-ink hover:border-cerulean hover:text-cerulean"
         >
           Send Another Inquiry
         </button>
@@ -213,7 +213,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-hairline bg-canvas p-6 sm:p-8 lg:p-10"
+      className="rounded-lg border border-hairline bg-canvas p-6 sm:p-8 lg:p-10"
       noValidate
     >
       {turnstileSiteKey && (
@@ -230,7 +230,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
             key={m.key}
             type="button"
             onClick={() => setRequestMode(m.key)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-md px-4 py-2 text-xs font-medium transition-colors ${
               requestMode === m.key
                 ? "bg-petrol text-white"
                 : "border border-hairline bg-surface text-ink hover:border-cerulean hover:text-cerulean"
@@ -450,7 +450,7 @@ export function RfqForm({ defaultSubject = "vehicle-solutions" }: { defaultSubje
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-cerulean px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-cerulean px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover disabled:opacity-60"
         >
           {submitting ? (
             <>

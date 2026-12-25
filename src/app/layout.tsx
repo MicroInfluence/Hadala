@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import { getSiteUrl } from "@/config/site";
 import "./globals.css";
 
-const outfit = Outfit({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-canvas text-ink antialiased">
         {children}
       </body>

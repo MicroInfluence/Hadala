@@ -3,35 +3,27 @@ import { VERIFIED_CLIENTS } from "@/config/company";
 
 export function ClientsStrip() {
   return (
-    <section className="border-y border-hairline bg-surface/60 py-12">
-      <div className="container-arch">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-muted">
+    <section className="border-y border-hairline bg-canvas py-8">
+      <div className="container-arch flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-muted">
           Selected Clients
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:gap-10">
           {VERIFIED_CLIENTS.map((client) => (
-            <div
-              key={client.acronym}
-              className="flex items-center gap-4 rounded-2xl border border-hairline bg-canvas p-5"
-            >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white">
+            <div key={client.acronym} className="flex items-center gap-3.5">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded bg-white">
                 <Image
                   src={client.logo}
                   alt={client.name}
                   fill
-                  sizes="56px"
-                  className="object-contain p-1"
+                  sizes="40px"
+                  className="object-contain"
                 />
               </div>
-              <div>
-                <p className="text-sm font-semibold text-ink">
-                  {client.name} ({client.acronym})
-                </p>
-                <p className="mt-0.5 text-xs text-slate-body">
-                  {client.engagement}
-                </p>
-              </div>
+              <span className="text-sm font-medium text-ink">
+                {client.name} ({client.acronym})
+              </span>
             </div>
           ))}
         </div>

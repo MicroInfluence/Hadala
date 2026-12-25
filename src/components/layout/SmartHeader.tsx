@@ -10,6 +10,7 @@ import type { CompanyProfileConfig } from "@/config/company";
 import { SERVICES } from "@/data/services";
 
 export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
+  void company;
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -47,8 +48,8 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-md transition-shadow duration-200 ${
-          scrolled ? "shadow-[0_4px_20px_rgba(9,30,40,0.05)]" : ""
+        className={`sticky top-0 z-40 max-w-full overflow-x-clip border-t-2 border-cerulean border-b border-b-hairline bg-canvas/95 backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? "shadow-[0_2px_14px_rgba(11,31,42,0.05)]" : ""
         }`}
       >
         <div className="container-arch flex h-[74px] items-center justify-between gap-6">
@@ -85,31 +86,26 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
 
               {servicesOpen && (
                 <div className="absolute top-full left-0 w-72 pt-3">
-                  <div className="overflow-hidden rounded-2xl border border-hairline bg-canvas p-2 shadow-[0_18px_42px_rgba(9,30,40,0.09)]">
+                  <div className="divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-canvas shadow-[0_14px_32px_rgba(11,31,42,0.08)]">
                     {SERVICES.map((service) => (
                       <Link
                         key={service.slug}
                         href={`/services/${service.slug}`}
                         onClick={() => setServicesOpen(false)}
-                        className="block rounded-xl px-4 py-3 transition-colors hover:bg-surface"
+                        className="block px-4 py-3 transition-colors hover:bg-surface"
                       >
-                        <span className="block text-sm font-semibold text-ink">
+                        <span className="block text-sm font-medium text-ink">
                           {service.shortTitle}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-slate-muted">
-                          {service.tagline}
                         </span>
                       </Link>
                     ))}
-                    <div className="mt-1 border-t border-hairline pt-1">
-                      <Link
-                        href="/services"
-                        onClick={() => setServicesOpen(false)}
-                        className="block rounded-xl px-4 py-2.5 text-xs font-semibold text-cerulean transition-colors hover:bg-surface"
-                      >
-                        All Services
-                      </Link>
-                    </div>
+                    <Link
+                      href="/services"
+                      onClick={() => setServicesOpen(false)}
+                      className="block bg-surface px-4 py-2.5 text-xs font-semibold text-cerulean hover:text-ink"
+                    >
+                      All Services
+                    </Link>
                   </div>
                 </div>
               )}
@@ -129,16 +125,16 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden rounded-full bg-cerulean px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover sm:inline-flex"
+              className="hidden rounded-md bg-cerulean px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover sm:inline-flex"
             >
-              Contact Us
+              Contact
             </Link>
 
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ink hover:border-cerulean hover:text-cerulean lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-ink hover:border-cerulean hover:text-cerulean lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -149,7 +145,6 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
       <MobileDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
-        company={company}
       />
     </>
   );

@@ -33,7 +33,7 @@ export function ProjectsFilterGrid({
             key={filter.key}
             type="button"
             onClick={() => setActive(filter.key)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-md px-4 py-2 text-xs font-medium transition-colors ${
               active === filter.key
                 ? "bg-petrol text-white"
                 : "border border-hairline bg-canvas text-ink hover:border-cerulean hover:text-cerulean"
@@ -47,7 +47,7 @@ export function ProjectsFilterGrid({
       <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
           <article key={item.id} className="flex flex-col">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface">
               <Image
                 src={item.image}
                 alt={item.title}

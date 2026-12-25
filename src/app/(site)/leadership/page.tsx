@@ -45,9 +45,9 @@ export default async function LeadershipPage() {
       {/* Managing Director */}
       <section className="bg-canvas py-16 lg:py-20">
         <div className="container-arch">
-          <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-hairline bg-surface p-8 lg:grid-cols-12 lg:p-12">
+          <div className="grid grid-cols-1 items-center gap-10 rounded-lg border border-hairline bg-surface p-8 lg:grid-cols-12 lg:p-12">
             <div className="lg:col-span-4">
-              <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-2xl bg-surface-alt">
+              <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-lg bg-surface-alt">
                 <Image
                   src={managingDirector.photo}
                   alt={`${managingDirector.name}, ${managingDirector.role}`}
@@ -72,7 +72,7 @@ export default async function LeadershipPage() {
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover"
+                  className="inline-flex items-center gap-2 rounded-md bg-cerulean px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover"
                 >
                   Contact Executive Desk
                   <ArrowRight className="h-4 w-4" />
@@ -94,7 +94,7 @@ export default async function LeadershipPage() {
         <div className="container-arch grid grid-cols-1 gap-8 md:grid-cols-3">
           {BOARD_DIRECTORS.map((member) => (
             <article key={member.name} className="flex flex-col">
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-surface">
+              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface">
                 <Image
                   src={member.photo}
                   alt={`${member.name}, ${member.role}`}

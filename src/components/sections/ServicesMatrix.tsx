@@ -5,60 +5,60 @@ import { SERVICES } from "@/data/services";
 
 export function ServicesMatrix() {
   return (
-    <section className="bg-canvas py-20 lg:py-24">
+    <section className="bg-canvas py-16 lg:py-24">
       <div className="container-arch">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cerulean">
-              Services
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Three Core Divisions
-            </h2>
-          </div>
+        <div className="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end">
+          <h2 className="text-3xl text-ink sm:text-4xl">Core Divisions</h2>
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-cerulean hover:text-ink"
+            className="text-sm font-medium text-cerulean hover:text-ink"
           >
             All Services
-            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div className="divide-y divide-hairline border-y border-hairline">
           {SERVICES.map((service) => (
-            <article key={service.slug} className="group flex flex-col">
+            <article
+              key={service.slug}
+              className="group grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-12 md:gap-8"
+            >
               <Link
                 href={`/services/${service.slug}`}
-                className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface"
+                className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface md:col-span-4"
               >
                 <Image
                   src={service.heroImage}
                   alt={service.title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </Link>
 
-              <h3 className="mt-5 text-xl font-semibold text-ink">
+              <div className="md:col-span-6">
+                <h3 className="text-2xl text-ink sm:text-[28px]">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="hover:text-cerulean"
+                  >
+                    {service.title}
+                  </Link>
+                </h3>
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-body sm:text-base">
+                  {service.summary}
+                </p>
+              </div>
+
+              <div className="md:col-span-2 md:text-right">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="hover:text-cerulean"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-cerulean hover:text-ink"
                 >
-                  {service.title}
+                  View division
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-body">
-                {service.summary}
-              </p>
-              <Link
-                href={`/services/${service.slug}`}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cerulean hover:text-ink"
-              >
-                Learn more
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </div>
             </article>
           ))}
         </div>

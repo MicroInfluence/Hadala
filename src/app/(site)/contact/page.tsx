@@ -36,7 +36,7 @@ export default async function ContactPage({
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-3xl border border-hairline bg-surface p-8">
+            <div className="rounded-lg border border-hairline bg-surface p-8">
               <h2 className="text-xl font-bold text-ink">
                 {company.legalName}
               </h2>

@@ -64,7 +64,7 @@ export default async function ServiceDetailPage({
 
           <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-surface">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface">
                 <Image
                   src={service.heroImage}
                   alt={service.title}
@@ -87,7 +87,7 @@ export default async function ServiceDetailPage({
                 {service.capabilities.map((cap) => (
                   <li
                     key={cap}
-                    className="rounded-xl border border-hairline bg-surface p-4 text-sm text-ink"
+                    className="rounded-lg border border-hairline bg-surface p-4 text-sm text-ink"
                   >
                     {cap}
                   </li>
@@ -107,7 +107,7 @@ export default async function ServiceDetailPage({
             </div>
 
             <aside className="space-y-8 lg:col-span-5">
-              <div className="rounded-3xl bg-petrol p-8 text-white">
+              <div className="rounded-lg border border-hairline bg-petrol p-8 text-white">
                 <h3 className="text-xl font-bold">Request a Proposal</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-mist/85">
                   Share your requirements or tender reference with our Abuja
@@ -115,14 +115,14 @@ export default async function ServiceDetailPage({
                 </p>
                 <Link
                   href={`/contact?service=${service.slug}`}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-canvas px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-mist"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-canvas px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-mist"
                 >
                   Inquire About {service.shortTitle}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-hairline bg-surface p-7">
+              <div className="rounded-lg border border-hairline bg-surface p-7">
                 <h3 className="text-lg font-semibold text-ink">
                   Quality Standards
                 </h3>
@@ -135,7 +135,7 @@ export default async function ServiceDetailPage({
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-hairline bg-canvas p-7">
+              <div className="rounded-lg border border-hairline bg-canvas p-7">
                 <h3 className="text-lg font-semibold text-ink">
                   Typical Clients
                 </h3>
@@ -149,7 +149,7 @@ export default async function ServiceDetailPage({
               </div>
 
               {relatedProject && (
-                <div className="overflow-hidden rounded-2xl border border-hairline bg-canvas">
+                <div className="overflow-hidden rounded-lg border border-hairline bg-canvas">
                   <div className="relative aspect-[16/10] w-full bg-surface">
                     <Image
                       src={relatedProject.image}

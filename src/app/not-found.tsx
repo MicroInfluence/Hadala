@@ -17,14 +17,14 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover"
+          className="inline-flex items-center gap-2 rounded-md bg-cerulean px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Home
         </Link>
         <Link
           href="/contact"
-          className="inline-flex items-center rounded-full border border-hairline-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-cerulean hover:text-cerulean"
+          className="inline-flex items-center rounded-md border border-hairline-strong px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-cerulean hover:text-cerulean"
         >
           Contact Us
         </Link>

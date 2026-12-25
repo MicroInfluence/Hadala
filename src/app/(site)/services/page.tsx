@@ -33,7 +33,7 @@ export default async function ServicesPage() {
               className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
             >
               <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-surface lg:col-span-6 ${
+                className={`relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface lg:col-span-6 ${
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
@@ -68,7 +68,7 @@ export default async function ServicesPage() {
                 <div className="mt-8 flex flex-wrap items-center gap-5">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover"
+                    className="inline-flex items-center gap-2 rounded-md bg-cerulean px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover"
                   >
                     View Details
                     <ArrowRight className="h-4 w-4" />

@@ -78,7 +78,7 @@ export default async function AboutPage() {
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cerulean-hover"
+                className="inline-flex items-center gap-2 rounded-md bg-cerulean px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-cerulean-hover"
               >
                 View Gallery and Projects
                 <ArrowRight className="h-4 w-4" />
@@ -93,7 +93,7 @@ export default async function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-surface">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface">
               <Image
                 src="/images/about/abuja-hq.jpg"
                 alt="Abuja business district"
@@ -119,7 +119,7 @@ export default async function AboutPage() {
             {WHAT_SETS_US_APART.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col rounded-2xl border border-hairline bg-canvas p-7"
+                className="flex flex-col rounded-lg border border-hairline bg-canvas p-7"
               >
                 <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-body">
@@ -184,7 +184,7 @@ export default async function AboutPage() {
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
             {BOARD_DIRECTORS.map((member) => (
               <article key={member.name} className="flex flex-col">
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-surface-alt">
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface-alt">
                   <Image
                     src={member.photo}
                     alt={`${member.name}, ${member.role}`}
@@ -212,7 +212,7 @@ export default async function AboutPage() {
             <h2 className="text-2xl font-bold text-ink sm:text-3xl">
               Corporate Details
             </h2>
-            <dl className="mt-6 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-canvas">
+            <dl className="mt-6 divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-canvas">
               {factRows.map((row) => (
                 <div
                   key={row.label}
@@ -237,7 +237,7 @@ export default async function AboutPage() {
               {VERIFIED_CLIENTS.map((client) => (
                 <div
                   key={client.acronym}
-                  className="flex items-center gap-4 rounded-2xl border border-hairline bg-surface p-5"
+                  className="flex items-center gap-4 rounded-lg border border-hairline bg-surface p-5"
                 >
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white">
                     <Image

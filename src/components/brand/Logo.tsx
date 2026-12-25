@@ -29,15 +29,15 @@ export function Logo({
       <svg
         width={svgWidth}
         height={svgHeight}
-        viewBox="0 0 320 56"
+        viewBox="-6 -4 336 64"
         role="img"
         aria-label="HADALA"
-        className="block overflow-visible"
+        className="block"
       >
         <text
           x="3"
           y="46"
-          fontFamily="var(--font-outfit), 'Arial Black', sans-serif"
+          fontFamily="var(--font-inter), 'Arial Black', sans-serif"
           fontSize="50"
           fontWeight="800"
           letterSpacing="5.5"
@@ -52,7 +52,7 @@ export function Logo({
         <text
           x="3"
           y="46"
-          fontFamily="var(--font-outfit), 'Arial Black', sans-serif"
+          fontFamily="var(--font-inter), 'Arial Black', sans-serif"
           fontSize="50"
           fontWeight="800"
           letterSpacing="5.5"

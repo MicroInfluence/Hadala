@@ -61,7 +61,7 @@ export function GalleryShowcase({ photos }: { photos: GalleryPhoto[] }) {
               setCategory(cat);
               setActiveIndex(null);
             }}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-md px-4 py-2 text-xs font-medium transition-colors ${
               category === cat
                 ? "bg-petrol text-white"
                 : "border border-hairline bg-canvas text-ink hover:border-cerulean hover:text-cerulean"
@@ -80,7 +80,7 @@ export function GalleryShowcase({ photos }: { photos: GalleryPhoto[] }) {
             onClick={() => setActiveIndex(idx)}
             className="group flex flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cerulean"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface">
               <Image
                 src={photo.src}
                 alt={photo.alt}
@@ -106,7 +106,7 @@ export function GalleryShowcase({ photos }: { photos: GalleryPhoto[] }) {
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-canvas shadow-2xl"
+            className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-lg bg-canvas shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

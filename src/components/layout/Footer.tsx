@@ -1,148 +1,68 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import type { CompanyProfileConfig } from "@/config/company";
-import { SERVICES } from "@/data/services";
 
 export function Footer({ company }: { company: CompanyProfileConfig }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-2 border-cerulean bg-surface text-ink">
-      <div className="container-arch py-14 lg:py-16">
-        {/* Top Identity & Direct Contact */}
-        <div className="flex flex-col justify-between gap-8 border-b border-hairline pb-10 md:flex-row md:items-end">
-          <div className="max-w-md">
-            <Logo variant="light" />
-            <p className="mt-4 text-sm leading-relaxed text-slate-body">
-              Formerly {company.formerName}. {company.address},{" "}
-              {company.cityState}.
-            </p>
-            {company.rcNumber && (
-              <p className="mt-1 text-xs text-slate-muted">
-                RC: {company.rcNumber}
-              </p>
-            )}
-          </div>
+    <footer className="border-t-2 border-cerulean bg-petrol text-white">
+      <div className="container-arch py-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <Logo variant="dark" compact />
 
-          <div className="space-y-1.5 text-sm md:text-right">
-            <a
-              href={`mailto:${company.email}`}
-              className="block font-semibold text-cerulean transition-colors hover:text-ink"
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-mist/85"
+          >
+            <Link href="/about" className="hover:text-white">
+              About
+            </Link>
+            <Link href="/services" className="hover:text-white">
+              Services
+            </Link>
+            <Link href="/projects" className="hover:text-white">
+              Projects
+            </Link>
+            <Link href="/leadership" className="hover:text-white">
+              Leadership
+            </Link>
+            <Link href="/standards" className="hover:text-white">
+              Standards
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="rounded-md bg-cerulean px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-horizon"
             >
-              {company.email}
-            </a>
+              Contact Us
+            </Link>
             <a
               href={`tel:${company.phonePrimary.replace(/\s+/g, "")}`}
-              className="block text-slate-body transition-colors hover:text-ink"
+              className="rounded-md border border-white/25 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-horizon hover:text-mist"
             >
-              {company.phonePrimary}
+              Call
             </a>
-            {company.phoneSecondary && (
-              <a
-                href={`tel:${company.phoneSecondary.replace(/\s+/g, "")}`}
-                className="block text-slate-body transition-colors hover:text-ink"
-              >
-                {company.phoneSecondary}
-              </a>
-            )}
           </div>
         </div>
 
-        {/* Clean 3-Column Directory */}
-        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-3">
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-steel">
-              Company
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-body">
-              <li>
-                <Link href="/about" className="hover:text-cerulean">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/leadership" className="hover:text-cerulean">
-                  Leadership
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-cerulean">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/standards" className="hover:text-cerulean">
-                  Standards
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-steel">
-              Services
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-body">
-              {SERVICES.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="hover:text-cerulean"
-                  >
-                    {service.shortTitle}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/contact" className="hover:text-cerulean">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-steel">
-              Legal
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-body">
-              <li>
-                <Link href="/privacy-policy" className="hover:text-cerulean">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms-of-use" className="hover:text-cerulean">
-                  Terms of Use
-                </Link>
-              </li>
-              <li>
-                <Link href="/legal-notice" className="hover:text-cerulean">
-                  Legal Notice
-                </Link>
-              </li>
-              {company.linkedinUrl && (
-                <li>
-                  <a
-                    href={company.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-cerulean"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Hairline */}
-        <div className="flex flex-col items-start justify-between gap-2 border-t border-hairline pt-6 text-xs text-slate-muted sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-mist/70 sm:flex-row sm:items-center">
           <p>
             © {year} {company.legalName}. All rights reserved.
           </p>
-          <p>{company.cityState}</p>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms-of-use" className="hover:text-white">
+              Terms
+            </Link>
+            <Link href="/legal-notice" className="hover:text-white">
+              Legal
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
