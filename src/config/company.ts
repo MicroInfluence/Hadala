@@ -30,10 +30,43 @@ export const COMPANY: CompanyProfileConfig = {
   cityState: "Abuja, FCT, Nigeria",
   officeHours: "Monday – Friday, 8:00 AM – 5:00 PM WAT",
   rcNumber: "",
-  leadershipName: "",
-  leadershipTitle: "",
+  leadershipName: "Trust Aigbogun",
+  leadershipTitle: "Managing Director",
   linkedinUrl: "",
 };
+
+export interface BoardMember {
+  initials: string;
+  name: string;
+  role: string;
+  focus: string;
+  isLead?: boolean;
+}
+
+export const BOARD_DIRECTORS: BoardMember[] = [
+  {
+    initials: "TA",
+    name: "Trust Aigbogun",
+    role: "Managing Director",
+    focus:
+      "Executive stewardship across corporate strategy, institutional fleet procurement, and public-private contracting delivery.",
+    isLead: true,
+  },
+  {
+    initials: "GA",
+    name: "Gift Aigbogun",
+    role: "Director",
+    focus:
+      "Board oversight of corporate operations, client engagement, and service quality governance.",
+  },
+  {
+    initials: "MH",
+    name: "Mohammed Nafisat Hassana",
+    role: "Director",
+    focus:
+      "Board oversight of institutional partnerships, administrative compliance, and multi-sector mandate execution.",
+  },
+];
 
 export interface CorePillar {
   number: string;

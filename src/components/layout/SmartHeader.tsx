@@ -11,6 +11,7 @@ import { SERVICES } from "@/data/services";
 
 const ABOUT_LINKS = [
   { href: "/about", label: "Company Profile", desc: "Heritage, vision & mandate" },
+  { href: "/leadership", label: "Board & Leadership", desc: "Managing Director & Directors" },
   { href: "/standards", label: "Standards & Governance", desc: "Quality, ethics & HSE" },
 ];
 
@@ -75,7 +76,10 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
     };
   }, []);
 
-  const isAboutActive = pathname === "/about" || pathname === "/standards";
+  const isAboutActive =
+    pathname === "/about" ||
+    pathname === "/leadership" ||
+    pathname === "/standards";
   const isServicesActive = pathname.startsWith("/services");
 
   return (

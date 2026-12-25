@@ -67,6 +67,13 @@ export function MobileDrawer({ open, onClose, company }: MobileDrawerProps) {
               Company Profile
             </Link>
             <Link
+              href="/leadership"
+              onClick={onClose}
+              className="block py-2.5 text-base font-semibold text-ink hover:text-cerulean"
+            >
+              Board & Leadership
+            </Link>
+            <Link
               href="/standards"
               onClick={onClose}
               className="block py-2.5 text-base font-semibold text-ink hover:text-cerulean"

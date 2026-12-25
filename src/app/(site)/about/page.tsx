@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { TenderCtaBand } from "@/components/sections/TenderCtaBand";
-import { CORE_PILLARS, VERIFIED_CLIENTS } from "@/config/company";
+import { BOARD_DIRECTORS, CORE_PILLARS, VERIFIED_CLIENTS } from "@/config/company";
 import { getCompanySettingsAsync } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -130,6 +130,51 @@ export default async function AboutPage() {
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-body">
                   {pillar.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Board of Directors */}
+      <section className="border-b border-hairline bg-canvas py-16 lg:py-24">
+        <div className="container-arch">
+          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cerulean">
+                Executive Leadership
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Board of Directors
+              </h2>
+            </div>
+            <Link
+              href="/leadership"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-cerulean hover:text-cerulean-hover"
+            >
+              View Governance & Leadership
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {BOARD_DIRECTORS.map((member) => (
+              <div
+                key={member.name}
+                className="border border-hairline bg-surface p-7"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center bg-petrol font-mono text-sm font-bold tracking-[0.1em] text-mist">
+                  {member.initials}
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-ink">
+                  {member.name}
+                </h3>
+                <p className="mt-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cerulean">
+                  {member.role}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-body">
+                  {member.focus}
                 </p>
               </div>
             ))}

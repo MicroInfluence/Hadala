@@ -49,6 +49,11 @@ export function Footer({ company }: { company: CompanyProfileConfig }) {
                 </Link>
               </li>
               <li>
+                <Link href="/leadership" className="hover:text-white">
+                  Board & Leadership
+                </Link>
+              </li>
+              <li>
                 <Link href="/projects" className="hover:text-white">
                   Executed Projects
                 </Link>

@@ -15,7 +15,8 @@ The rebuilt corporate digital platform for **Hadala Nig Ltd** (formerly *E.T.A G
 
 ## 3. Website Architecture
 - **Home (`/`):** Executive twilight hero, verified institutional client strip (`NPF`, `BCDA`, `AUDA-NEPAD`), Corporate Mandate & 4 Core Pillars, metrics strip, 3-division service matrix, verified contracts preview, procurement CTA band.
-- **Company Profile (`/about`):** Heritage from *E.T.A Global Projects Ltd*, Vision statement, operating principles, dynamic corporate fact sheet, institutional clients.
+- **Company Profile (`/about`):** Heritage from *E.T.A Global Projects Ltd*, Vision statement, operating principles, Board of Directors preview, dynamic corporate fact sheet, institutional clients.
+- **Board & Leadership (`/leadership`):** Verified executive leadership extracted from `hadala.com.ng` — **Trust Aigbogun** (Managing Director), **Gift Aigbogun** (Director), and **Mohammed Nafisat Hassana** (Director) — plus institutional governance oversight.
 - **Services Directory (`/services`) + 3 Dedicated Division Pages:**
   - `/services/vehicle-solutions` — Comprehensive Vehicle Solutions
   - `/services/general-consultancies` — General Consultancies
@@ -34,8 +35,9 @@ The rebuilt corporate digital platform for **Hadala Nig Ltd** (formerly *E.T.A G
 - PBKDF2-SHA256 password hashing (100,000 iterations) & HMAC-SHA256 `HttpOnly` / `SameSite=Strict` admin sessions.
 - Strict global CSP, HSTS (production), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 
-## 5. Pre-Launch Checklist for Deployment
-1. Replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.jsonc` with your live Cloudflare D1 database ID and run `migrations/0001_init.sql`.
-2. Provision Wrangler secrets: `SESSION_SECRET`, `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`, `RESEND_API_KEY`, and optionally `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET`.
-3. Update `RC Number`, `Leadership Name/Title`, and `LinkedIn URL` directly from `/admin` once confirmed by Hadala management.
-4. Deploy with `npm run cf:deploy` and bind `hadala.com.ng` + `admin.hadala.com.ng`.
+## 5. Cloudflare Workers Git Deployment Settings
+- **Build command:** `npm run cf:build`
+- **Deploy command:** `npx wrangler deploy`
+- **Required secret (Dashboard / Wrangler):** `SESSION_SECRET` (random 32-byte hex).
+- **Optional secrets:** `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD`, `RESEND_API_KEY`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`.
+- **Optional D1 database binding:** Bind a Cloudflare D1 database named `DB` in Worker Settings (and run `migrations/0001_init.sql`) to enable persistent inquiries, admin edits, and live settings. Without `DB` bound, the site cleanly serves static verified defaults (`COMPANY` and `REPRESENTATIVE_PROJECTS`).
