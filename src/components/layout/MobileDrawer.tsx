@@ -1,28 +1,26 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { SERVICES } from "@/data/services";
 
 interface MobileDrawerProps {
   open: boolean;
   onClose: () => void;
 }
 
-const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
+const ABOUT_ITEMS = [
+  { href: "/about", label: "Company Profile" },
   { href: "/leadership", label: "Leadership" },
   { href: "/standards", label: "Standards" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   const pathname = usePathname();
+  const [expanded, setExpanded] = useState<"about" | "services" | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -43,6 +41,11 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
   if (!open) return null;
 
+  const isAboutActive =
+    pathname === "/about" ||
+    pathname === "/leadership" ||
+    pathname === "/standards";
+
   return (
     <div
       className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col overflow-y-auto overscroll-contain bg-canvas lg:hidden"
@@ -50,7 +53,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
       aria-modal="true"
       aria-label="Site navigation"
     >
-      <div className="flex h-[74px] w-full shrink-0 items-center justify-between border-t-2 border-cerulean border-b border-b-hairline px-6">
+      <div className="flex h-[74px] w-full shrink-0 items-center justify-between border-t-[3px] border-cerulean border-b border-b-hairline px-6">
         <Logo variant="light" compact />
         <button
           type="button"
@@ -66,24 +69,126 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         aria-label="Mobile"
         className="flex-1 divide-y divide-hairline px-6 py-4"
       >
-        {LINKS.map((item) => {
-          const active =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onClose}
-              className={`block py-4 text-lg font-medium transition-colors ${
-                active ? "text-cerulean" : "text-ink hover:text-cerulean"
+        <Link
+          href="/"
+          onClick={onClose}
+          className={`block py-4 text-lg font-medium ${
+            pathname === "/" ? "text-cerulean" : "text-ink"
+          }`}
+        >
+          Home
+        </Link>
+
+        {/* About Accordion */}
+        <div>
+          <button
+            type="button"
+            aria-expanded={expanded === "about"}
+            onClick={() =>
+              setExpanded((prev) => (prev === "about" ? null : "about"))
+            }
+            className={`flex w-full items-center justify-between py-4 text-lg font-medium ${
+              isAboutActive ? "text-cerulean" : "text-ink"
+            }`}
+          >
+            About
+            <ChevronDown
+              className={`h-5 w-5 transition-transform duration-200 ${
+                expanded === "about" ? "rotate-180 text-cerulean" : "text-slate-muted"
               }`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+            />
+          </button>
+          {expanded === "about" && (
+            <div className="space-y-1 pb-4 pl-4">
+              {ABOUT_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onClose}
+                  className={`block py-2.5 text-base ${
+                    pathname === item.href
+                      ? "font-medium text-cerulean"
+                      : "text-slate-body"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Services Accordion */}
+        <div>
+          <button
+            type="button"
+            aria-expanded={expanded === "services"}
+            onClick={() =>
+              setExpanded((prev) => (prev === "services" ? null : "services"))
+            }
+            className={`flex w-full items-center justify-between py-4 text-lg font-medium ${
+              pathname.startsWith("/services") ? "text-cerulean" : "text-ink"
+            }`}
+          >
+            Services
+            <ChevronDown
+              className={`h-5 w-5 transition-transform duration-200 ${
+                expanded === "services"
+                  ? "rotate-180 text-cerulean"
+                  : "text-slate-muted"
+              }`}
+            />
+          </button>
+          {expanded === "services" && (
+            <div className="space-y-1 pb-4 pl-4">
+              <Link
+                href="/services"
+                onClick={onClose}
+                className={`block py-2.5 text-base ${
+                  pathname === "/services"
+                    ? "font-medium text-cerulean"
+                    : "text-slate-body"
+                }`}
+              >
+                All Services
+              </Link>
+              {SERVICES.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  onClick={onClose}
+                  className={`block py-2.5 text-base ${
+                    pathname === `/services/${service.slug}`
+                      ? "font-medium text-cerulean"
+                      : "text-slate-body"
+                  }`}
+                >
+                  {service.shortTitle}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <Link
+          href="/projects"
+          onClick={onClose}
+          className={`block py-4 text-lg font-medium ${
+            pathname === "/projects" ? "text-cerulean" : "text-ink"
+          }`}
+        >
+          Projects
+        </Link>
+
+        <Link
+          href="/contact"
+          onClick={onClose}
+          className={`block py-4 text-lg font-medium ${
+            pathname === "/contact" ? "text-cerulean" : "text-ink"
+          }`}
+        >
+          Contact
+        </Link>
       </nav>
     </div>
   );

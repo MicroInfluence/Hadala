@@ -108,16 +108,15 @@ export default async function ServiceDetailPage({
 
             <aside className="space-y-8 lg:col-span-5">
               <div className="rounded-lg border border-hairline bg-petrol p-8 text-white">
-                <h3 className="text-xl font-bold">Request a Proposal</h3>
+                <h3 className="text-xl text-white">Get in Touch</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-mist/85">
-                  Share your requirements or tender reference with our Abuja
-                  desk.
+                  Speak with our team about {service.shortTitle}.
                 </p>
                 <Link
                   href={`/contact?service=${service.slug}`}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-canvas px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-mist"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-canvas px-5 py-3.5 text-sm font-semibold text-petrol transition-colors hover:bg-mist"
                 >
-                  Inquire About {service.shortTitle}
+                  Contact Us
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

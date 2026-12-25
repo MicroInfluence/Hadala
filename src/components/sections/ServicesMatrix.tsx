@@ -17,11 +17,11 @@ export function ServicesMatrix() {
           </Link>
         </div>
 
-        <div className="divide-y divide-hairline border-y border-hairline">
+        <div className="divide-y divide-cerulean/20 border-y border-cerulean/20">
           {SERVICES.map((service) => (
             <article
               key={service.slug}
-              className="group grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-12 md:gap-8"
+              className="group -mx-4 grid grid-cols-1 items-center gap-6 px-4 py-8 transition-colors hover:bg-mist/25 md:grid-cols-12 md:gap-8"
             >
               <Link
                 href={`/services/${service.slug}`}

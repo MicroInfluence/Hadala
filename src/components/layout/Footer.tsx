@@ -6,7 +6,7 @@ export function Footer({ company }: { company: CompanyProfileConfig }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-2 border-cerulean bg-petrol text-white">
+    <footer className="border-t-2 border-horizon bg-petrol text-white">
       <div className="container-arch py-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <Logo variant="dark" compact />
@@ -23,12 +23,6 @@ export function Footer({ company }: { company: CompanyProfileConfig }) {
             </Link>
             <Link href="/projects" className="hover:text-white">
               Projects
-            </Link>
-            <Link href="/leadership" className="hover:text-white">
-              Leadership
-            </Link>
-            <Link href="/standards" className="hover:text-white">
-              Standards
             </Link>
           </nav>
 

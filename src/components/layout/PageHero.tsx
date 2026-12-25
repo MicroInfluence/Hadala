@@ -6,15 +6,15 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, lead }: PageHeroProps) {
   return (
-    <section className="border-b border-cerulean/20 bg-mist/45 py-14 lg:py-20">
+    <section className="bg-gradient-to-r from-petrol via-steel to-cerulean py-14 text-white lg:py-20">
       <div className="container-arch max-w-4xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cerulean">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mist/85">
           {eyebrow}
         </p>
-        <h1 className="mt-3 text-3xl text-ink sm:text-4xl lg:text-[46px] lg:leading-[1.12]">
+        <h1 className="mt-3 text-3xl text-white sm:text-4xl lg:text-[46px] lg:leading-[1.12]">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-body">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist/90">
           {lead}
         </p>
       </div>

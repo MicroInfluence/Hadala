@@ -3,9 +3,9 @@ import { VERIFIED_CLIENTS } from "@/config/company";
 
 export function ClientsStrip() {
   return (
-    <section className="border-y border-hairline bg-canvas py-8">
+    <section className="border-y border-cerulean/20 bg-mist/50 py-8">
       <div className="container-arch flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-muted">
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-cerulean">
           Selected Clients
         </p>
 

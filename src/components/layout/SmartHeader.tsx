@@ -9,12 +9,20 @@ import { MobileDrawer } from "@/components/layout/MobileDrawer";
 import type { CompanyProfileConfig } from "@/config/company";
 import { SERVICES } from "@/data/services";
 
+const ABOUT_LINKS = [
+  { href: "/about", label: "Company Profile" },
+  { href: "/leadership", label: "Leadership" },
+  { href: "/standards", label: "Standards" },
+];
+
 export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
   void company;
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const aboutRef = useRef<HTMLDivElement | null>(null);
   const servicesRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -25,12 +33,19 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
 
   useEffect(() => {
     const onOutsideClick = (event: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (aboutRef.current && !aboutRef.current.contains(target)) {
+        setAboutOpen(false);
+      }
+      if (servicesRef.current && !servicesRef.current.contains(target)) {
         setServicesOpen(false);
       }
     };
     const onEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setServicesOpen(false);
+      if (event.key === "Escape") {
+        setAboutOpen(false);
+        setServicesOpen(false);
+      }
     };
     document.addEventListener("mousedown", onOutsideClick);
     document.addEventListener("keydown", onEscape);
@@ -40,36 +55,88 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
     };
   }, []);
 
-  const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap text-sm font-medium transition-colors ${
-      active ? "text-cerulean" : "text-ink hover:text-cerulean"
-    }`;
+  const isAboutActive =
+    pathname === "/about" ||
+    pathname === "/leadership" ||
+    pathname === "/standards";
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 max-w-full overflow-x-clip border-t-2 border-cerulean border-b border-b-hairline bg-canvas/95 backdrop-blur-md transition-shadow duration-200 ${
-          scrolled ? "shadow-[0_2px_14px_rgba(11,31,42,0.05)]" : ""
+        className={`sticky top-0 z-40 max-w-full overflow-x-clip border-t-[3px] border-cerulean border-b border-b-hairline bg-canvas/95 backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? "shadow-[0_2px_14px_rgba(11,31,42,0.06)]" : ""
         }`}
       >
         <div className="container-arch flex h-[74px] items-center justify-between gap-6">
           <Logo variant="light" compact />
 
           <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-            <Link href="/about" className={navLinkClass(pathname === "/about")}>
-              About
-            </Link>
+            {/* About Dropdown */}
+            <div
+              ref={aboutRef}
+              className="relative"
+              onMouseEnter={() => {
+                setAboutOpen(true);
+                setServicesOpen(false);
+              }}
+              onMouseLeave={() => setAboutOpen(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={aboutOpen}
+                onClick={() => {
+                  setAboutOpen((prev) => !prev);
+                  setServicesOpen(false);
+                }}
+                className={`inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors ${
+                  isAboutActive || aboutOpen
+                    ? "text-cerulean"
+                    : "text-ink hover:text-cerulean"
+                }`}
+              >
+                About
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    aboutOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
+              {aboutOpen && (
+                <div className="absolute top-full left-0 w-52 pt-3">
+                  <div className="divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-canvas shadow-[0_14px_32px_rgba(11,31,42,0.08)]">
+                    {ABOUT_LINKS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setAboutOpen(false)}
+                        className="block px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-mist/50 hover:text-cerulean"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Services Dropdown */}
             <div
               ref={servicesRef}
               className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
+              onMouseEnter={() => {
+                setServicesOpen(true);
+                setAboutOpen(false);
+              }}
               onMouseLeave={() => setServicesOpen(false)}
             >
               <button
                 type="button"
                 aria-expanded={servicesOpen}
-                onClick={() => setServicesOpen((prev) => !prev)}
+                onClick={() => {
+                  setServicesOpen((prev) => !prev);
+                  setAboutOpen(false);
+                }}
                 className={`inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors ${
                   pathname.startsWith("/services") || servicesOpen
                     ? "text-cerulean"
@@ -85,40 +152,39 @@ export function SmartHeader({ company }: { company: CompanyProfileConfig }) {
               </button>
 
               {servicesOpen && (
-                <div className="absolute top-full left-0 w-72 pt-3">
+                <div className="absolute top-full left-0 w-60 pt-3">
                   <div className="divide-y divide-hairline overflow-hidden rounded-lg border border-hairline bg-canvas shadow-[0_14px_32px_rgba(11,31,42,0.08)]">
+                    <Link
+                      href="/services"
+                      onClick={() => setServicesOpen(false)}
+                      className="block bg-mist/40 px-4 py-3 text-sm font-semibold text-cerulean transition-colors hover:bg-mist/70"
+                    >
+                      All Services
+                    </Link>
                     {SERVICES.map((service) => (
                       <Link
                         key={service.slug}
                         href={`/services/${service.slug}`}
                         onClick={() => setServicesOpen(false)}
-                        className="block px-4 py-3 transition-colors hover:bg-surface"
+                        className="block px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-mist/50 hover:text-cerulean"
                       >
-                        <span className="block text-sm font-medium text-ink">
-                          {service.shortTitle}
-                        </span>
+                        {service.shortTitle}
                       </Link>
                     ))}
-                    <Link
-                      href="/services"
-                      onClick={() => setServicesOpen(false)}
-                      className="block bg-surface px-4 py-2.5 text-xs font-semibold text-cerulean hover:text-ink"
-                    >
-                      All Services
-                    </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            <Link href="/projects" className={navLinkClass(pathname === "/projects")}>
+            <Link
+              href="/projects"
+              className={`whitespace-nowrap text-sm font-medium transition-colors ${
+                pathname === "/projects"
+                  ? "text-cerulean"
+                  : "text-ink hover:text-cerulean"
+              }`}
+            >
               Projects
-            </Link>
-            <Link href="/leadership" className={navLinkClass(pathname === "/leadership")}>
-              Leadership
-            </Link>
-            <Link href="/standards" className={navLinkClass(pathname === "/standards")}>
-              Standards
             </Link>
           </nav>
 

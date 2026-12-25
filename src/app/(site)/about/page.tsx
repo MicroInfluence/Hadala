@@ -28,14 +28,6 @@ export default async function AboutPage() {
     { label: "Legal Entity", value: company.legalName },
     { label: "Formerly Known As", value: company.formerName },
     ...(company.rcNumber ? [{ label: "CAC Registration", value: company.rcNumber }] : []),
-    ...(company.leadershipName
-      ? [
-          {
-            label: company.leadershipTitle || "Leadership",
-            value: company.leadershipName,
-          },
-        ]
-      : []),
     { label: "Headquarters", value: `${company.address}, ${company.cityState}` },
     {
       label: "Core Divisions",
